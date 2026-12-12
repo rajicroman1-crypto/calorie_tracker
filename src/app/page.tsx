@@ -8,6 +8,7 @@ import { mealLabel } from "@/lib/utils";
 import { todayISO } from "@/lib/date";
 import type { FoodEntry, Profile } from "@/lib/types";
 import { StatCard, ProgressBar, LoadingState, EmptyState } from "@/components/ui";
+import { WaterCard } from "@/components/WaterCard";
 
 export default function HomePage() {
   const { value: profile, hydrated: profileHydrated } = usePersistentState<Profile | null>(
@@ -107,6 +108,8 @@ export default function HomePage() {
               Pregled svih dana i obroka
             </Link>
           </section>
+
+          <WaterCard />
         </div>
       )}
     </main>

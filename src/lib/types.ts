@@ -47,3 +47,19 @@ export interface FoodEntry {
   calories: number;
   createdAt: number;
 }
+
+export interface WaterEntry {
+  id: string;
+  /** Datum u formatu YYYY-MM-DD. */
+  date: string;
+  amountMl: number;
+  note?: string;
+  at: number;
+}
+
+export interface WaterSettings {
+  /** Ovdje je true za poštivanje omjene savjete. */
+  tips: Record<string, boolean>;
+  /** Omogućava slanje browser obavijesti (samo ako korisnik daje dozvolu). */
+  notificationsEnabled: boolean;
+}
