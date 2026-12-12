@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Navigation } from "@/components/Navigation";
 
 export const metadata = {
   title: "Clorie Tracker",
@@ -8,7 +9,10 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="hr">
-      <body>{children}</body>
+      <body>
+        <Navigation />
+        {children}
+      </body>
     </html>
   );
 }
