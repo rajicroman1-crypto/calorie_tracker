@@ -9,6 +9,7 @@ import { isValidISODate, todayISO } from "@/lib/date";
 import type { FoodEntry } from "@/lib/types";
 import { FoodForm, type FoodFieldErrors, type FoodFormValues } from "@/components/FoodForm";
 import { Modal, LoadingState, EmptyState } from "@/components/ui";
+import { PhotoRecognitionModal } from "@/components/PhotoRecognitionModal";
 import type { ZodError } from "zod";
 
 function toFieldErrors(result: { error: ZodError }): FoodFieldErrors {
@@ -32,6 +33,7 @@ export default function HranePage() {
     calories: "",
   });
   const [formErrors, setFormErrors] = useState<FoodFieldErrors>({});
+  const [photoOpen, setPhotoOpen] = useState(false);
   const [editing, setEditing] = useState<FoodEntry | null>(null);
   const [editValues, setEditValues] = useState<FoodFormValues | null>(null);
   const [editErrors, setEditErrors] = useState<FoodFieldErrors>({});
@@ -103,6 +105,19 @@ export default function HranePage() {
     setFoods((prev) => prev.filter((food) => food.id !== id));
   };
 
+  const handlePhotoConfirm = (name: string, calories: number) => {
+    const entry: FoodEntry = {
+      id: uid(),
+      createdAt: Date.now(),
+      date: formValues.date,
+      meal: formValues.meal,
+      name,
+      calories,
+    };
+    setFoods((prev) => [...prev, entry]);
+    setPhotoOpen(false);
+  };
+
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="text-2xl font-bold">Hrane i pića</h1>
@@ -122,6 +137,15 @@ export default function HranePage() {
               onChange={(patch) => setFormValues((prev) => ({ ...prev, ...patch }))}
               onSubmit={handleAddSubmit}
             />
+          </div>
+          <div className="mt-4">
+            <button
+              type="button"
+              onClick={() => setPhotoOpen(true)}
+              className="rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50"
+            >
+              Skeniraj ili upload slike
+            </button>
           </div>
         </section>
       )}
@@ -178,6 +202,12 @@ export default function HranePage() {
           })
         )}
       </section>
+
+      <PhotoRecognitionModal
+        open={photoOpen}
+        onClose={() => setPhotoOpen(false)}
+        onConfirm={handlePhotoConfirm}
+      />
 
       <Modal
         open={editing !== null}
