@@ -42,6 +42,11 @@ export default function VodaPage() {
 
   const total = todayWaterTotal(waterEntries);
 
+  // Sinhroniziramo input cilja s spremljenom vrijednošću.
+  useEffect(() => {
+    setGoalInput(String(goalMl));
+  }, [goalMl]);
+
   // Obavijest kada se cilj postiže i korisnik je dao dozvolu.
   useEffect(() => {
     if (
