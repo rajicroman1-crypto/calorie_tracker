@@ -37,3 +37,13 @@ export interface CalleeEstimate {
   /** Okvir vremena (u tjednima) do cilne težine, ili null ako nije postavljena. */
   timeRangeWeeks: { minWeeks: number; maxWeeks: number } | null;
 }
+
+export interface FoodEntry {
+  id: string;
+  /** Datum u formatu YYYY-MM-DD. */
+  date: string;
+  meal: MealType;
+  name: string;
+  calories: number;
+  createdAt: number;
+}
